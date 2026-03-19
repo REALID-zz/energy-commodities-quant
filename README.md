@@ -1,28 +1,43 @@
-# Energy & Commodities Quantitative Analysis
+# Energy & Commodities Quantitative Research
 
-Systematic quantitative research toolkit for energy and commodity markets. Implements signal construction, time-series forecasting, and factor analysis for crude oil, natural gas, and industrial metals.
+Production-grade research toolkit for energy and commodity markets. Built for data scientists working with portfolio managers on investment signals, forecasting, and alpha generation.
 
-## Features
+## Capabilities
 
-- **Price Signal Pipeline** — Rolling z-score, momentum, and mean-reversion signal generation
-- **Time-Series Forecasting** — ARIMA and exponential smoothing models for price and spread forecasting
-- **Factor Construction** — Cross-sectional ranking factors: carry, momentum, value, and volatility
-- **Inventory Analysis** — EIA/DOE inventory deviation signals with seasonal adjustment
-- **Visualization** — Interactive dashboards for signal monitoring and backtesting
+| Module | What it does |
+|--------|-------------|
+| **Signal Construction** | Rolling z-score, momentum, mean-reversion, carry, volatility regime, composite signals |
+| **Time-Series Forecasting** | ARIMA, exponential smoothing, seasonal decomposition, walk-forward backtesting |
+| **Cross-Sectional Factors** | Momentum / carry / volatility / value factor ranking, quantile portfolio returns |
+| **LLM Research** | Sentiment analysis, NER, report summarization, structured data extraction via LLM |
+| **Geospatial Analysis** | Maritime vessel tracking, port congestion, chokepoint exposure, trade flow matrices |
+| **Weather & Remote Sensing** | HDD/CDD demand models, hurricane risk, satellite storage estimates, renewable generation |
+| **Data Panelization** | Multi-source panel construction, technical features, forward returns, winsorization |
+| **Exploratory Data Analysis** | Automated profiling, correlation analysis, anomaly detection, regime classification |
+| **SQL Database** | SQLite warehouse with commodity prices, inventories, signals, weather, vessel data |
+| **Streamlit Dashboard** | Interactive research dashboard: signals, factors, geospatial, weather, LLM analysis |
 
 ## Project Structure
 
 ```
 energy-commodities-quant/
-├── data/                    # Sample datasets
-│   └── sample_prices.csv
 ├── src/
-│   ├── signals.py           # Signal construction (z-score, momentum, mean-reversion)
-│   ├── forecasting.py       # Time-series forecasting models
-│   ├── factors.py           # Cross-sectional factor construction
-│   └── utils.py             # Data loading and helper functions
+│   ├── signals.py         # Trading signal construction
+│   ├── forecasting.py     # Time-series forecasting & backtesting
+│   ├── factors.py         # Cross-sectional factor models
+│   ├── llm_research.py    # LLM-powered research (sentiment, NER, summarization)
+│   ├── geospatial.py      # Maritime, transport, logistics analytics
+│   ├── weather.py         # Weather/remote sensing data pipelines
+│   ├── panelization.py    # Data panelization framework
+│   ├── eda.py             # Exploratory data analysis toolkit
+│   ├── database.py        # SQL database interface
+│   └── utils.py           # Data loading & generation
+├── dashboards/
+│   └── app.py             # Streamlit interactive dashboard
 ├── notebooks/
-│   └── analysis.py          # End-to-end analysis script
+│   └── analysis.py        # End-to-end analysis script
+├── data/                  # Generated datasets
+├── output/                # Charts & reports
 ├── requirements.txt
 └── README.md
 ```
@@ -31,24 +46,28 @@ energy-commodities-quant/
 
 ```bash
 pip install -r requirements.txt
+
+# Run full analysis pipeline
 python notebooks/analysis.py
+
+# Launch interactive dashboard
+streamlit run dashboards/app.py
 ```
 
-## Signal Definitions
+## Key Domains
 
-| Signal | Method | Description |
-|--------|--------|-------------|
-| `zscore_20d` | Rolling z-score (20-day) | Standardized deviation from rolling mean |
-| `momentum_10d` | Price momentum (10-day) | Rate of change over lookback window |
-| `mean_rev` | Mean-reversion | Bollinger Band-based reversion signal |
-| `carry` | Roll yield | Front-month vs second-month spread |
-| `vol_regime` | Volatility regime | High/low volatility classification |
+- **Commodities:** WTI Crude, Brent Crude, Natural Gas, Copper, Aluminum
+- **Geospatial:** Vessel tracking (AIS), port congestion, chokepoint analysis (Hormuz, Malacca, Suez)
+- **Weather:** HDD/CDD demand modeling, hurricane risk, wind/solar generation
+- **Alternative Data:** Satellite-derived storage estimates, LLM-extracted news sentiment
 
 ## Tech Stack
 
-- Python 3.10+
-- pandas, numpy, scikit-learn, statsmodels
-- matplotlib, seaborn
+- **Core:** Python, SQL (SQLite)
+- **Data:** pandas, numpy, scikit-learn, statsmodels
+- **AI/LLM:** OpenAI API (GPT-4o), prompt engineering, structured extraction
+- **Visualization:** matplotlib, seaborn, plotly, Streamlit
+- **Infrastructure:** GitHub Actions CI/CD
 
 ## Author
 
